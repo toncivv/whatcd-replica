@@ -1,0 +1,30 @@
+# DEVELOPER variant: builds the image locally instead of pulling from GHCR.
+#   docker compose -f docker-compose.build.yml up -d --build
+# End users should use the default docker-compose.yml, which pulls the prebuilt image.
+#
+# Point the two bind mounts at YOUR copies, then:
+#   docker compose -f docker-compose.build.yml up -d --build   # first run: slow (import + index)
+#   docker compose -f docker-compose.build.yml up -d           # later runs: fast
+# Browse at http://localhost:8080
+#
+# The two read-only mounts are the only things you provide; nothing is baked
+# into the image, so this repo redistributes neither the dump nor Gazelle.
+
+services:
+  whatcd:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      # YOUR copy of the goodbye release (folder containing the .7z files):
+      - ./What.CD_Goodbye_Release:/dump:ro
+      # YOUR Gazelle checkout (must contain gazelle.sql and sphinx.conf):
+      - ./Gazelle:/gazelle:ro
+      # Persistent state: MariaDB data, Sphinx index, the first-run sentinel.
+      # Delete this volume to force a clean re-import.
+      - whatcd_data:/data
+    environment:
+      - MYSQL_ROOT_PASSWORD=gazelle
+
+volumes:
+  whatcd_data:

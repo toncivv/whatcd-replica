@@ -1,0 +1,9 @@
+# Never commit the user-supplied inputs or runtime state.
+/What.CD_Goodbye_Release/
+/Gazelle/
+/data/
+*.7z
+*.sql.7z
+
+# but DO keep our own reconcile SQL
+!scripts/02-schema-reconcile.sql

@@ -1,0 +1,16 @@
+---
+services:
+  whatcd:
+    image: ghcr.io/toncivv/whatcd-replica:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./What.CD_Goodbye_Release:/dump:ro
+      - ./Gazelle:/gazelle:ro
+      - whatcd_data:/data
+    environment:
+      - MYSQL_ROOT_PASSWORD=gazelle
+    restart: unless-stopped
+
+volumes:
+  whatcd_data:
